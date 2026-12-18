@@ -3,18 +3,17 @@
 #   export PATH=/path/to/z88dk/bin:$PATH
 #   export ZCCCFG=/path/to/z88dk/lib/config
 #
-# The PSG sound driver is a separate repository:
-#   https://github.com/aburi6800/msx-PSGSoundDriver
-# Clone it next to this repository (so that
-# ../../msx-PSGSoundDriver/src/msx/psgdriver.asm exists from here),
-# or point DRIVER at your copy:  make DRIVER=/path/to/psgdriver.asm
+# The PSG sound driver (src/psgdriver.asm) is vendored from
+# https://github.com/aburi6800/msx-PSGSoundDriver (MIT License,
+# (c) Hitoshi Iwai), so this project builds on its own.
+# To use another copy:  make DRIVER=/path/to/psgdriver.asm
 #
 # The original BASIC version lives in old/.  Music data is
 # regenerated from old/shones1.bas, and the character/colour/sprite
 # data (src/data/*.bin) is extracted from program.bin, which may sit
 # in old/ or in this directory.
 
-DRIVER ?= ../../msx-PSGSoundDriver/src/msx/psgdriver.asm
+DRIVER ?= src/psgdriver.asm
 SHONES_BAS := old/shones1.bas
 CONVERTER := tools/mml2psgdrv.py
 

@@ -47,11 +47,11 @@ BASIC版そのまま書き込む。
 
 ## ビルド
 
-z88dk と、別リポジトリのPSGサウンドドライバ
-[msx-PSGSoundDriver](https://github.com/aburi6800/msx-PSGSoundDriver) が必要。
-ドライバはこのリポジトリと並べてクローンしておく
-(`../../msx-PSGSoundDriver/src/msx/psgdriver.asm` を参照する。
-別の場所にある場合は `make DRIVER=/path/to/psgdriver.asm`)。
+必要なのは z88dk のみ。PSGサウンドドライバは
+[msx-PSGSoundDriver](https://github.com/aburi6800/msx-PSGSoundDriver)
+から `src/psgdriver.asm` に取り込み済み (MIT License) なので、
+このプロジェクト単体でビルドできる。
+別のコピーを使いたい場合は `make DRIVER=/path/to/psgdriver.asm`。
 
 ```
 export PATH=/path/to/z88dk/bin:$PATH
