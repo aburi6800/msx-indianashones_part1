@@ -2,8 +2,8 @@
 
 MSX BASIC版 INDIANA SHONES を z88dk の C に書き換えたもの (2026-12-17完成)。
 この `source/` ディレクトリがC版で、元のBASIC版は [`old/`](old/) に保存してある
-(`shones1.bas` / `shones1.asm` / `autoexec.bas`。`program.bin` は `old/` か
-このディレクトリ直下のどちらにあっても Makefile が見つける)。
+(`shones1.bas` / `shones1.asm` / `autoexec.bas`。`program.bin` は
+[`../dist/`](../dist/) にあり、Makefile が見つける)。
 PLAY文の曲は MMLコンバータで変換し、aburi6800 の
 [msx-PSGSoundDriver](https://github.com/aburi6800/msx-PSGSoundDriver) で鳴らす。
 

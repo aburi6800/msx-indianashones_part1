@@ -11,7 +11,7 @@
 # The original BASIC version lives in old/.  Music data is
 # regenerated from old/shones1.bas, and the character/colour/sprite
 # data (src/data/*.bin) is extracted from program.bin, which may sit
-# in old/ or in this directory.
+# in old/, in this directory, or in ../dist/.
 
 DRIVER ?= src/psgdriver.asm
 SHONES_BAS := old/shones1.bas
@@ -29,7 +29,8 @@ demo.rom: src/main.c src/sound_shim.asm src/door_se.asm $(MUSIC) $(DRIVER)
 	zcc +msx -subtype=rom -create-app -o demo.rom \
 		src/main.c src/sound_shim.asm src/door_se.asm $(MUSIC) $(DRIVER)
 
-PROGRAM_BIN := $(if $(wildcard old/program.bin),old/program.bin,program.bin)
+PROGRAM_BIN := $(firstword $(wildcard old/program.bin program.bin \
+	../dist/program.bin) program.bin)
 GAME_SRC := src/game.c src/screen.c src/sprite.c src/bios.asm src/input.asm \
 	src/fall_scroll.asm src/data.asm src/sound_shim.asm src/door_se.asm
 GAME_DATA := src/data/pattern.bin src/data/color.bin src/data/sprite.bin
