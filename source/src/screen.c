@@ -35,6 +35,9 @@ static void filvrm(unsigned int vram, unsigned int len, unsigned char value)
  * then USR1's transfers (pattern/colour x3 banks, sprite patterns). */
 void screen_init(void)
 {
+    /* CLIKSW (F3DBh): turn the keyboard click off, otherwise the
+     * BIOS interrupt beeps on every key press during the game. */
+    *(unsigned char *)0xF3DB = 0;
     /* The BASIC original says SCREEN 1, but the data layout is
      * Graphic 2: pattern/colour tables in three banks (USR1
      * transfers each block to 0000/0800/1000 and 2000/2800/3000),
