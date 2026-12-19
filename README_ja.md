@@ -7,28 +7,19 @@
 
 <br>
 
+- 🎮 [WebMSXで遊ぶ](https://webmsx.org/?MACHINE=MSX1J&CARTRIDGE1_URL=https://github.com/aburi6800/msx-indianashones_part1/raw/main/dist/game.rom&FAST_BOOT=1&SCREEN_FULLSCREEN_MODE=2)
+
+<br>
+
 ## 概要
 
 洞窟のコウモリを退治して、奥にある財宝をめざすゲームです。  
-MSX-BASICで作成しています。  
 
 <br>
 
 ## 要件
 
 - MSX/2/2+/TurboR
-
-<br>
-
-## 実行
-
-- WebMSXで実行するには、以下のURLにアクセスしてください。
-
-https://webmsx.org/?MACHINE=MSXTRJ&DISKA_URL=https://github.com/aburi6800/msx-indianashones_part1/raw/main/Shones1.dsk&FAST_BOOT
-
-- ディスクイメージは以下からダウンロードできます。
-
-https://github.com/aburi6800/msx-indianashones_part1/raw/main/Shones1.dsk
 
 <br>
 
@@ -52,6 +43,16 @@ https://github.com/aburi6800/msx-indianashones_part1/raw/main/Shones1.dsk
 
 - カーソルキー or コントロールパッド : ショーンズ/照準の移動
 - スペースキー or トリガボタン : ゲームスタート、押している間は照準移動、離すとナイフを投げる
+
+<br>
+
+## 更新履歴
+
+2023/5/29
+- MSX-BASIC版の完成
+
+2026/12/19
+- MSX-BASICバージョンからのC(z88dk)へのコンバージョン
 
 <br>
 

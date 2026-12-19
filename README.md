@@ -7,28 +7,20 @@
 
 <br>
 
+- 🎮 [Play on WebMSX](https://webmsx.org/?MACHINE=MSX1J&CARTRIDGE1_URL=https://github.com/aburi6800/msx-indianashones_part1/raw/main/dist/game.rom&FAST_BOOT=1&SCREEN_FULLSCREEN_MODE=2)
+
+
+<br>
+
 ## Overview
 
 This is a game in which the player exterminates bats in a cave and aims for a treasure in the back of the cave.  
-It was created in MSX-BASIC.  
 
 <br>
 
 ## Requirements
 
 - MSX/2/2+/TurboR
-
-<br>
-
-## execution
-
-- To run on WebMSX, go to the following URL :
-
-https://webmsx.org/?MACHINE=MSXTRJ&DISKA_URL=https://github.com/aburi6800/msx-indianashones_part1/raw/main/Shones1.dsk&FAST_BOOT
-
-- Disk images can be downloaded from :
-
-https://github.com/aburi6800/msx-indianashones_part1/raw/main/Shones1.dsk
 
 <br>
 
@@ -52,6 +44,16 @@ https://github.com/aburi6800/msx-indianashones_part1/raw/main/Shones1.dsk
 
 - Cursor Key / Control Pad : Moving Shones and Sights
 - Space Key / A Button : Start the game, press to move the sight, release to throw the knife.
+
+<br>
+
+## History
+
+2023/5/29
+- Completion of the MSX-BASIC Version.
+
+2026/12/19
+- Conversion from the MSX-BASIC version to C (z88dk).
 
 <br>
 
