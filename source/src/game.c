@@ -545,10 +545,11 @@ static void state_game(void)
         g.gs = GS_MISS;
         return;
     }
-    /* 430 enemy collision, as overlap of the sprite graphics
-     * boxes (2026-12-17): player x+2..x+13, y+1..y+15;
-     * bat x..x+15, y+3..y+9; skeleton x+2..x+12, y+1..y+15.
-     * BASIC's 32x32 centre box was far taller than the bat. */
+    /* 430 enemy collision, as overlap of boxes shrunk ~2px
+     * inside the sprite graphics (2026-12-19, Iwai: jumping
+     * over a skeleton still counted as a hit when the sprites
+     * visibly did not touch): player x+4..x+11, y+2..y+13;
+     * bat x+2..x+13, y+4..y+8; skeleton x+4..x+10, y+3..y+14. */
     x = g.x[0] / 16;
     y = g.y[0] / 16;
     for (i = 4; i <= 7; i++) {
@@ -559,17 +560,18 @@ static void state_game(void)
         ex = g.x[i] / 16;
         ey = g.y[i] / 16;
         if (i == 7) { /* skeleton */
-            ex += 2;
-            ex1 = ex + 10;
-            ey0 = ey + 1;
-            ey1 = ey + 15;
-        } else { /* bat */
-            ex1 = ex + 15;
+            ex += 4;
+            ex1 = ex + 6;
             ey0 = ey + 3;
-            ey1 = ey + 9;
+            ey1 = ey + 14;
+        } else { /* bat */
+            ex += 2;
+            ex1 = ex + 11;
+            ey0 = ey + 4;
+            ey1 = ey + 8;
         }
-        if (x + 13 >= ex && x + 2 <= ex1 &&
-            y + 15 >= ey0 && y + 1 <= ey1) {
+        if (x + 11 >= ex && x + 4 <= ex1 &&
+            y + 13 >= ey0 && y + 2 <= ey1) {
             g.gs = GS_MISS;
         }
     }
