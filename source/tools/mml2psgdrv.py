@@ -179,19 +179,60 @@ def parse_mml(mml: str, track: TrackBuilder, warnings: list[str]) -> None:
                 track.add_tone(note, length, dots)
 
 
+def _eval_string_expr(expr: str, variables: dict[str, str]) -> str | None:
+    """Evaluate a BASIC string expression of literals, variables
+    and + concatenation, e.g. "O4L8"+A$+A$.  None if unsupported."""
+    parts: list[str] = []
+    for term in expr.split("+"):
+        term = term.strip()
+        m = re.fullmatch(r'"([^"]*)"', term)
+        if m:
+            parts.append(m.group(1))
+        elif re.fullmatch(r"[A-Za-z][A-Za-z0-9]*\$", term):
+            if term.upper() not in variables:
+                return None
+            parts.append(variables[term.upper()])
+        else:
+            return None
+    return "".join(parts)
+
+
 def extract_play_statements(bas_text: str, line_from: int, line_to: int) -> list[list[str]]:
-    """Return PLAY statements in the line range, each a list of channel MMLs."""
-    statements: list[list[str]] = []
+    """Return PLAY statements in the line range, each a list of channel MMLs.
+
+    String variable assignments (A$="...") anywhere in the file are
+    collected first, so PLAY arguments may concatenate literals and
+    variables: PLAY "O4L8"+A$+A$, "O3L8"+A$+A$
+    """
+    variables: dict[str, str] = {}
+    lines: list[tuple[int, str]] = []
     for raw in bas_text.splitlines():
         m = re.match(r"\s*(\d+)\s+(.*)", raw)
         if not m:
             continue
-        lineno, body = int(m.group(1)), m.group(2)
+        lines.append((int(m.group(1)), m.group(2)))
+    for _lineno, body in lines:
+        for assign in re.finditer(
+                r'([A-Za-z][A-Za-z0-9]*\$)\s*=\s*("[^"]*"(?:\s*\+\s*(?:"[^"]*"|[A-Za-z][A-Za-z0-9]*\$))*)',
+                body):
+            value = _eval_string_expr(assign.group(2), variables)
+            if value is not None:
+                variables[assign.group(1).upper()] = value
+
+    statements: list[list[str]] = []
+    for lineno, body in lines:
         if not line_from <= lineno <= line_to:
             continue
-        for play in re.finditer(r'PLAY\s+((?:"[^"]*"\s*,?\s*)+)', body, re.IGNORECASE):
-            channels = re.findall(r'"([^"]*)"', play.group(1))
-            statements.append(channels)
+        for play in re.finditer(r"PLAY\s+([^:]+)", body, re.IGNORECASE):
+            channels: list[str] = []
+            for expr in play.group(1).split(","):
+                value = _eval_string_expr(expr, variables)
+                if value is None:
+                    channels = []
+                    break
+                channels.append(value)
+            if channels:
+                statements.append(channels)
     return statements
 
 

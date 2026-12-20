@@ -49,6 +49,14 @@ class TestMml2Psgdrv(unittest.TestCase):
         track, _ = convert_one("T120L4S0M1000O4V12C")
         self.assertEqual(track.data, [217, 2, 212, 36, 30])
 
+    def test_string_variables_and_concatenation(self):
+        bas = '10 A$="CDEFG"\n20 PLAY "O4L8"+A$+A$,"O3L8"+A$+A$\n'
+        statements = conv.extract_play_statements(bas, 10, 20)
+        self.assertEqual(statements,
+                         [["O4L8CDEFG" * 1 + "CDEFG", "O3L8CDEFG" + "CDEFG"]])
+        tracks = conv.convert(statements, [])
+        self.assertEqual([t.notes for t in tracks], [10, 10])
+
     def test_main_theme_tracks_in_sync(self):
         bas = Path(__file__).resolve().parent.parent.parent / "msx/shones/src/shones1.bas"
         if not bas.exists():
